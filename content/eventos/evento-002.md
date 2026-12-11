@@ -9,6 +9,6 @@ Summary: Segundo evento que contará com palestras e coffee break.
 
 Nesse segundo evento estamos organizando os seguintes conteúdos:
 
- - Desenvolvimento com docker
+ - Desenvolvimento com docker | Perceu Bertoletti
  - Coffee break
- - Manipulando dados com pandas
+ - Manipulando dados com pandas | Gabriel Taufer

@@ -9,7 +9,7 @@ Summary: Terceiro evento que contará com palestras e coffee break já com o nos
 
 Nesse segundo evento estamos organizando os seguintes conteúdos:
 
- - Desenvolvendo super-poderes com regex
+ - Desenvolvendo super-poderes com regex | Gabriel Taufer
  - Coffee break
  - Keynote: Jozimar Santos
 
