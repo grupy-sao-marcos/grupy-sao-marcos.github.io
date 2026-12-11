@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title|striptags }} - {{ SITENAME|striptags }}{% endblock %}
+
+{% block content %}
+{% include "navigation-blog.html" %}
+<header id="site-blog" class="site-blog valign-center">
+    <div class="intro blog">
+        <h1>{{ page.title }}</h1>
+        <br>
+        <blockquote>{{ page.content }}</blockquote>
+    </div>
+</header>
+
+<section id="planos">
+    <div class="container">
+
+        {% for article in articles if article.category == "plano de patrocinio" and article.vigente == "True" %}
+        <div class="planos-featured">
+            <div class="planos-featured-head">
+                <span class="badge-vigente">Plano vigente</span>
+                <h2 class="planos-featured-title">{{ article.title }}</h2>
+                <p class="planos-featured-periodo">
+                    <i class="ion-ios-calendar-outline"></i> {{ article.periodo }}
+                </p>
+                <p class="planos-featured-summary">{{ article.summary|striptags }}</p>
+            </div>
+
+            <div class="entry-content">
+                {{ article.content }}
+            </div>
+
+            <a href="{{ SITEURL }}/{{ article.url }}" class="btn btn-black">Ver a página completa do plano</a>
+        </div>
+        {% endfor %}
+
+        <div class="planos-list-head">
+            <h2 class="planos-list-title">Todos os planos</h2>
+            <p class="planos-list-subtitle">
+                Planos publicados pela comunidade, do mais recente para o mais antigo.
+            </p>
+        </div>
+
+        <div class="row">
+            {% for article in articles if article.category == "plano de patrocinio" %}
+            <div class="col-md-4 col-sm-6">
+                <a href="{{ SITEURL }}/{{ article.url }}" class="blog-card-link">
+                    <div class="blog-card">
+                        <div class="blog-card-date">
+                            <i class="ion-ios-calendar-outline"></i>
+                            {{ article.periodo }}
+                        </div>
+                        <h3 class="blog-card-title">{{ article.title }}</h3>
+                        <p class="blog-card-summary">{{ article.summary|striptags }}</p>
+                        {% if article.vigente == "True" %}
+                        <span class="badge-vigente">Vigente</span>
+                        {% else %}
+                        <span class="badge-encerrado">Encerrado</span>
+                        {% endif %}
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% include "footer.html" %}
+{% endblock %}

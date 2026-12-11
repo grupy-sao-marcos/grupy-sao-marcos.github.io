@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title|striptags }} - {{ SITENAME|striptags }}{% endblock %}
+{% block content %}
+{% include "navigation-blog.html" %}
+<header id="site-header" class="site-article valign-center">
+    <div class="intro blog">
+        <h1>
+            {{ article.title }}
+            {% if article.vigente == "True" %}
+            <span class="badge-vigente">Plano vigente</span>
+            {% endif %}
+            <br>
+            <small>
+                {{ article.periodo }}
+            </small>
+        </h1>
+        <br>
+        <blockquote>{{ article.summary }}</blockquote>
+    </div>
+</header>
+<section id="article-content" class="valign-center">
+    <article class="container">
+        <div class="container-line">
+            <div class="entry-content">
+                {{ article.content }}
+
+                {% if article.pdf %}
+                <p class="plano-pdf">
+                    <a class="btn btn-black" href="{{ SITEURL }}{{ article.pdf }}">
+                        Baixar o plano {{ article.ano }} em PDF
+                    </a>
+                </p>
+                {% endif %}
+
+                <p class="plano-voltar">
+                    <a href="{{ SITEURL }}/planos/">&larr; Voltar para todos os planos de patrocínio</a>
+                </p>
+            </div>
+        </div>
+    </article>
+</section>
+{% include "footer.html" %}
+{% endblock %}

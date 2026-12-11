@@ -1,2 +1,22 @@
 {% extends "index.html" %}
 {% block title %}{{ SITENAME|striptags }} - {{ category }}{% endblock %}
+
+{% block extra_head %}
+{% if category == "plano de patrocinio" %}
+<meta http-equiv="refresh" content="0; url={{ SITEURL }}/planos/">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if category == "plano de patrocinio" %}
+<section id="content" class="body">
+    <h1>Planos de Patrocínio</h1>
+    <p>
+        A listagem completa dos planos está em
+        <a href="{{ SITEURL }}/planos/">/planos</a>.
+    </p>
+</section>
+{% else %}
+{{ super() }}
+{% endif %}
+{% endblock %}

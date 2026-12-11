@@ -27,7 +27,7 @@ TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-ARTICLE_PATHS = ['blog','eventos', 'patrocinadores']
+ARTICLE_PATHS = ['blog','eventos', 'patrocinadores', 'planos']
 
 # Blogroll
 LINKS = ()

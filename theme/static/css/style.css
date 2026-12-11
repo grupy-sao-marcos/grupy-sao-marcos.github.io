@@ -480,6 +480,142 @@ html, body {
     letter-spacing: 0.5px;
 }
 
+/* Cotas dos patrocinadores */
+.badge-cota {
+    display: inline-block;
+    margin-top: -12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 14px;
+    border-radius: 50px;
+    color: #fff;
+}
+
+.badge-cota-prata {
+    background-color: #8d99a6;
+}
+
+.badge-cota-ouro {
+    background-color: #d99a00;
+}
+
+.badge-cota-diamante {
+    background-color: #2b6cb0;
+}
+
+.partner-desc {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* Planos de patrocínio */
+#planos {
+    background-color: aliceblue;
+    padding: 40px 0;
+}
+
+.planos-featured {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #28a745;
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 40px;
+}
+
+.planos-featured-title {
+    color: #333;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 12px 0 4px;
+}
+
+.planos-featured-periodo {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.planos-featured-periodo i {
+    margin-right: 4px;
+}
+
+.planos-featured-summary {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.planos-featured .entry-content {
+    margin-bottom: 24px;
+}
+
+.planos-list-head {
+    margin-bottom: 24px;
+}
+
+.planos-list-title {
+    color: #333;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.planos-list-subtitle {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.badge-vigente,
+.badge-encerrado {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.badge-vigente {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.badge-encerrado {
+    background-color: #e0e0e0;
+    color: #666;
+}
+
+.plano-pdf {
+    margin-top: 24px;
+}
+
+.plano-voltar {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+    .planos-featured {
+        padding: 20px;
+    }
+
+    .planos-featured-title {
+        font-size: 20px;
+    }
+
+    .entry-content {
+        overflow-x: auto;
+    }
+}
+
 /* Responsivo */
 @media (max-width: 767px) {
     .nav-inscricao {

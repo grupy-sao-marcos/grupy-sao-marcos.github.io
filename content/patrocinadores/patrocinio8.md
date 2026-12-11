@@ -2,6 +2,7 @@ Title: Lepton
 Date: 2024-01-24 09:00
 Modified: 2024-11-23 12:05
 Category: patrocinador
+Cota:
 Tags: evento, encontro
 Slug: lepton
 image: /images/lepton.png

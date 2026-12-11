@@ -240,11 +240,23 @@
             </div>
         </div>
         <div class="row">
-            {% for article in articles if article.category == "patrocinador" %}
+            {% set patrocinadores = namespace(lista=[]) %}
+            {% for nivel in ['diamante', 'ouro', 'prata', ''] %}
+                {% for article in articles if article.category == "patrocinador" and (article.cota|default('')|lower == nivel) %}
+                    {% set patrocinadores.lista = patrocinadores.lista + [article] %}
+                {% endfor %}
+            {% endfor %}
+            {% for article in patrocinadores.lista %}
             <div class="col-sm-3 col-md-3 text-center mt-2">
                 <a href="{{ article.link }}" target="_blank" class="partner-box">
                     <img src="{{ SITEURL }}{{ article.image }}" alt="{{article.title}}" width="300px" />
                 </a>
+                {% if article.cota %}
+                <span class="badge-cota badge-cota-{{ article.cota|lower }}">{{ article.cota|capitalize }}</span>
+                {% endif %}
+                {% if article.cota and article.cota|lower == "diamante" and article.summary %}
+                <p class="partner-desc">{{ article.summary|striptags }}</p>
+                {% endif %}
             </div>
             {% endfor %}
         </div>
@@ -252,8 +264,8 @@
             <div class="col-md-12 text-center">
                 <div class="partner-cta">
                     <p>Quer apoiar a comunidade?</p>
-                    <p>Empresas também fazem parte desse ecossistema.</p>
-                    <a href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/plano_de_patrocinio_2026.pdf" class="btn btn-black">Conheça as formas de apoiar</a>
+                    <p>Conheça as cotas Prata, Ouro e Diamante.</p>
+                    <a href="{{ SITEURL }}/planos/" class="btn btn-black">Conheça as formas de apoiar</a>
                 </div>
             </div>
         </div>
@@ -319,15 +331,14 @@
                                 <p>
                                     Nosso modelo de Apoio/Patrocinio tem como referência sempre o ano todo,
                                     como é um evento recorrente esperamos que todo o ano consigamos verba e apoios
-                                    para todo o
-                                    desenrolar do próximo ano, abrimos as cotas em outubro e fechamos em dezembro,
-                                    e essas cotas valem durante todo o próximo ano.
+                                    para desenrolar do próximo ano. Abrimos as cotas em dezembro e fechamos em
+                                    janeiro, e a vigência vai de 1º de fevereiro a 1º de dezembro do ano seguinte:
+                                    10 meses de eventos e 2 meses para fechar o plano do ano seguinte.
                                 </p>
                                 <p>
-                                    Para mais detalhes, baixe nosso plano de patrocínio.
+                                    Para mais detalhes, acesse a nossa página de planos de patrocínio.
                                 </p>
-                                <a href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/plano_de_patrocinio_2026.pdf"> Plano
-                                    de patrocínio</a>
+                                <a href="{{ SITEURL }}/planos/"> Planos de patrocínio</a>
                             </div>
                         </div>
                     </div>
